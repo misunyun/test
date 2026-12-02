@@ -1,56 +1,56 @@
 // 4. '고객 다시 뽑기' 버튼 클릭 이벤트 (카드 섞기)
 if (resetBtn) {
-  resetBtn.addEventListener('click', function () {
-    // 이미 섞기/애니메이션 동작 중이면 중복 실행 방지
-    if (isAnimating) return;
-    isAnimating = true;
+    resetBtn.addEventListener('click', function () {
+        // 이미 섞기/애니메이션 동작 중이면 중복 실행 방지
+        if (isAnimating) return;
+        isAnimating = true;
 
-    var flips = document.querySelectorAll('.TSD-card-flip');
-    var i;
+        var flips = document.querySelectorAll('.TSD-card-flip');
+        var i;
 
-    // 기존에 뒤집혀 있던 카드들의 active 상태 초기화
-    for (i = 0; i < flips.length; i++) {
-      flips[i].classList.remove('active');
-    }
+        // 기존에 뒤집혀 있던 카드들의 active 상태 초기화
+        for (i = 0; i < flips.length; i++) {
+            flips[i].classList.remove('active');
+        }
 
-    // 추천 리스트 영역이 없으면 애니메이션 상태만 원복 후 종료
-    if (!recoList) {
-      isAnimating = false;
-      return;
-    }
+        // 추천 리스트 영역이 없으면 애니메이션 상태만 원복 후 종료
+        if (!recoList) {
+            isAnimating = false;
+            return;
+        }
 
-    // 아이템 개수 및 마지막 아이템 기준 딜레이 계산 (음수 방지)
-    var itemCount = recoItems && recoItems.length ? recoItems.length : 0;
-    var lastItemDelay = Math.max(0, itemCount - 1) * 100;
+        // 아이템 개수 및 마지막 아이템 기준 딜레이 계산 (음수 방지)
+        var itemCount = recoItems && recoItems.length ? recoItems.length : 0;
+        var lastItemDelay = Math.max(0, itemCount - 1) * 100;
 
-    // 카드 섞기 시작 전 기존 애니메이션/확장 클래스 제거
-    for (i = 0; i < itemCount; i++) {
-      recoItems[i].classList.remove('is-animated', 'is-expend');
-    }
+        // 카드 섞기 시작 전 기존 애니메이션/확장 클래스 제거
+        for (i = 0; i < itemCount; i++) {
+            recoItems[i].classList.remove('is-animated', 'is-expend');
+        }
 
-    // 0.7초 뒤(기존 500ms + 200ms) 카드 섞기 애니메이션 시작
-    setTimeout(function () {
-      for (i = 0; i < itemCount; i++) {
-        recoItems[i].classList.add('is-animated');
-      }
-    }, 700);
+        // 0.7초 뒤(기존 500ms + 200ms) 카드 섞기 애니메이션 시작
+        setTimeout(function () {
+            for (i = 0; i < itemCount; i++) {
+                recoItems[i].classList.add('is-animated');
+            }
+        }, 700);
 
-    // 아이템 순차 딜레이 + 2초(기존 1000ms + 1000ms) 뒤 섞기 종료 및 결과 반영
-    setTimeout(function () {
-      for (i = 0; i < itemCount; i++) {
-        // 섞기 상태 해제 후 펼쳐진 상태로 전환
-        recoItems[i].classList.remove('is-animated');
-        recoItems[i].classList.add('is-expend');
-      }
+        // 아이템 순차 딜레이 + 2초(기존 1000ms + 1000ms) 뒤 섞기 종료 및 결과 반영
+        setTimeout(function () {
+            for (i = 0; i < itemCount; i++) {
+                // 섞기 상태 해제 후 펼쳐진 상태로 전환
+                recoItems[i].classList.remove('is-animated');
+                recoItems[i].classList.add('is-expend');
+            }
 
-      // 카드 플립 효과 활성화
-      for (i = 0; i < flips.length; i++) {
-        flips[i].classList.add('active');
-      }
+            // 카드 플립 효과 활성화
+            for (i = 0; i < flips.length; i++) {
+                flips[i].classList.add('active');
+            }
 
-      // 버튼 상태 갱신 및 잠금 해제
-      updateButtonState();
-      isAnimating = false;
-    }, lastItemDelay + 2000);
-  });
+            // 버튼 상태 갱신 및 잠금 해제
+            updateButtonState();
+            isAnimating = false;
+        }, lastItemDelay + 2000);
+    });
 }
