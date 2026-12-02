@@ -18,19 +18,8 @@ if (resetBtn) {
         var EXPAND_DELAY = 1000;  // 섞기 → 펼치기 대기
         var lastItemDelay = (recoItems.length - 1) * 100;
 
-        recoItems.forEach(function (item) {
-            item.classList.remove('animated', 'expend');
-        });
-
-        // 카드 섞기 시작
-        setTimeout(function () {
-            recoItems.forEach(function (item) {
-                item.classList.add('animated');
-            });
-        }, START_DELAY + ANIMATE_DELAY);
-
         // 카드 펼치기 + 뒤집기 완료
-        setTimeout(function () {
+        function finish() {
             recoItems.forEach(function (item) {
                 item.classList.remove('animated');
                 item.classList.add('expend');
@@ -42,6 +31,25 @@ if (resetBtn) {
 
             updateButtonState();
             isAnimating = false;
-        }, START_DELAY + lastItemDelay + EXPAND_DELAY * 2);
+        }
+
+        // 1장이면 섞지 않고 바로 뒤집기
+        if (recoItems.length === 1) {
+            setTimeout(finish, START_DELAY);
+            return;
+        }
+
+        // 2장 이상이면 카드 섞기
+        recoItems.forEach(function (item) {
+            item.classList.remove('animated', 'expend');
+        });
+
+        setTimeout(function () {
+            recoItems.forEach(function (item) {
+                item.classList.add('animated');
+            });
+        }, START_DELAY + ANIMATE_DELAY);
+
+        setTimeout(finish, START_DELAY + lastItemDelay + EXPAND_DELAY * 2);
     });
 }
