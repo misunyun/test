@@ -1,47 +1,47 @@
 // 4. '고객 다시 뽑기' 버튼 클릭 이벤트 (카드 섞기)
 if (resetBtn) {
-  resetBtn.addEventListener('click', function () {
-    if (isAnimating) return;
+    resetBtn.addEventListener('click', function () {
+        if (isAnimating) return;
 
-    var flips = document.querySelectorAll('.TSD-card-flip');
+        var flips = document.querySelectorAll('.TSD-card-flip');
 
-    flips.forEach(function (flip) {
-      flip.classList.remove('active');
+        flips.forEach(function (flip) {
+            flip.classList.remove('active');
+        });
+
+        if (!recoList) return;
+
+        isAnimating = true;
+
+        var START_DELAY = 500;    // 초기화 후 대기
+        var ANIMATE_DELAY = 200;  // animated 추가 시점 (START_DELAY 이후)
+        var EXPAND_DELAY = 1000;  // 섞기 → 펼치기 대기
+        var lastItemDelay = (recoItems.length - 1) * 100;
+
+        recoItems.forEach(function (item) {
+            item.classList.remove('animated', 'expend');
+        });
+
+        // 카드 섞기 시작
+        setTimeout(function () {
+            recoItems.forEach(function (item) {
+                item.classList.add('animated');
+            });
+        }, START_DELAY + ANIMATE_DELAY);
+
+        // 카드 펼치기 + 뒤집기 완료
+        setTimeout(function () {
+            recoItems.forEach(function (item) {
+                item.classList.remove('animated');
+                item.classList.add('expend');
+            });
+
+            flips.forEach(function (flip) {
+                flip.classList.add('active');
+            });
+
+            updateButtonState();
+            isAnimating = false;
+        }, START_DELAY + lastItemDelay + EXPAND_DELAY * 2);
     });
-
-    if (!recoList) return;
-
-    isAnimating = true;
-
-    var START_DELAY = 500;    // 초기화 후 대기
-    var ANIMATE_DELAY = 200;  // animated 추가 시점 (START_DELAY 이후)
-    var EXPAND_DELAY = 1000;  // 섞기 → 펼치기 대기
-    var lastItemDelay = (recoItems.length - 1) * 100;
-
-    recoItems.forEach(function (item) {
-      item.classList.remove('animated', 'expend');
-    });
-
-    // 카드 섞기 시작
-    setTimeout(function () {
-      recoItems.forEach(function (item) {
-        item.classList.add('animated');
-      });
-    }, START_DELAY + ANIMATE_DELAY);
-
-    // 카드 펼치기 + 뒤집기 완료
-    setTimeout(function () {
-      recoItems.forEach(function (item) {
-        item.classList.remove('animated');
-        item.classList.add('expend');
-      });
-
-      flips.forEach(function (flip) {
-        flip.classList.add('active');
-      });
-
-      updateButtonState();
-      isAnimating = false;
-    }, START_DELAY + lastItemDelay + EXPAND_DELAY * 2);
-  });
 }
